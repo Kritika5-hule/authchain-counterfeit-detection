@@ -1,29 +1,22 @@
-# Welcome to your Lovable project
+# 🔗 AuthChain – Blockchain-Based Counterfeit Product Detection System
 
-This project was built with [Lovable](https://lovable.dev).
+A full-stack decentralized supply-chain verification platform powered by **Ethereum Smart Contracts (Solidity)**, **React**, **Node.js/Express**, and **MongoDB**. AuthChain enables manufacturers to register authentic products on-chain and off-chain while allowing consumers to verify product genuineness in real time via QR codes.
 
-## Build with Lovable
+## 🚀 Key Features
+- **Hybrid On-Chain & Off-Chain Architecture:** Stores immutable product hashes and ownership transfers on the blockchain (`AuthChain.sol`) while managing product metadata, user profiles, and scan logs in **MongoDB**.
+- **QR Code Generation & Instant Verification:** Automatically generates unique QR codes upon product registration; consumers can scan or enter product IDs to verify authenticity in real time.
+- **End-to-End Supply Chain Tracking:** Transparent lifecycle tracking across Manufacturer, Distributor, Retailer, and Consumer stages.
+- **Role-Based Dashboards & Reporting:** Dedicated views for brands, verification history, counterfeit alerts, and user rewards.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## 🛠️ Tech Stack
+- **Blockchain & Smart Contracts:** Solidity (`v0.8.20`), Hardhat/Artifacts, Web3.js / Ethers.js
+- **Frontend:** React.js, TypeScript, Vite, Tailwind CSS
+- **Backend:** Node.js, Express.js, REST APIs
+- **Database:** MongoDB
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## ⚙️ Getting Started Locally
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Kritika5-hule/authchain-counterfeit-detection.git](https://github.com/Kritika5-hule/authchain-counterfeit-detection.git)
+   cd authchain-counterfeit-detection
