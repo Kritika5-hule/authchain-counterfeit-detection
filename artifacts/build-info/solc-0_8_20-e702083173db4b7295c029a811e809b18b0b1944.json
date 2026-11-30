@@ -1,0 +1,42 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_20-e702083173db4b7295c029a811e809b18b0b1944",
+  "solcVersion": "0.8.20",
+  "solcLongVersion": "0.8.20+commit.a1b79de6",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/AuthChain.sol": "project/contracts/AuthChain.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/AuthChain.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract AuthChain {\r\n    address public admin;\r\n\r\n    struct Product {\r\n        string productId;      // Unique SKU / Serial Number\r\n        string brandName;      // e.g. \"L'Oréal\" or \"Lakmé\"\r\n        string productName;    // e.g. \"Matte Lipstick - Red 01\"\r\n        string batchNumber;    // Batch ID\r\n        uint256 manufacturingDate; \r\n        uint256 scanCount;     // Counterfeit detection indicator\r\n        bool isRegistered;\r\n    }\r\n\r\n    // Product ID -> Product Details\r\n    mapping(string => Product) private products;\r\n\r\n    // Events\r\n    event ProductRegistered(string indexed productId, string brandName, string productName);\r\n    event ProductScanned(string indexed productId, uint256 scanCount);\r\n\r\n    modifier onlyAdmin() {\r\n        require(msg.sender == admin, \"AuthChain: Only Admin can perform this action\");\r\n        _;\r\n    }\r\n\r\n    constructor() {\r\n        admin = msg.sender;\r\n    }\r\n\r\n    /**\r\n     * @notice Brand / Manufacturer registers a legitimate beauty product\r\n     */\r\n    function registerProduct(\r\n        string memory _productId,\r\n        string memory _brandName,\r\n        string memory _productName,\r\n        string memory _batchNumber,\r\n        uint256 _mfgDate\r\n    ) external onlyAdmin {\r\n        require(!products[_productId].isRegistered, \"AuthChain: Product ID already exists\");\r\n        require(bytes(_productId).length > 0, \"AuthChain: Invalid Product ID\");\r\n\r\n        products[_productId] = Product({\r\n            productId: _productId,\r\n            brandName: _brandName,\r\n            productName: _productName,\r\n            batchNumber: _batchNumber,\r\n            manufacturingDate: _mfgDate,\r\n            scanCount: 0,\r\n            isRegistered: true\r\n        });\r\n\r\n        emit ProductRegistered(_productId, _brandName, _productName);\r\n    }\r\n\r\n    /**\r\n     * @notice Consumer scans QR code and verifies authenticity on Blockchain\r\n     */\r\n    function verifyProduct(string memory _productId) external returns (\r\n        bool isAuthentic,\r\n        string memory brandName,\r\n        string memory productName,\r\n        string memory batchNumber,\r\n        uint256 manufacturingDate,\r\n        uint256 totalScans\r\n    ) {\r\n        if (!products[_productId].isRegistered) {\r\n            // Fake or unregistered product\r\n            return (false, \"\", \"\", \"\", 0, 0);\r\n        }\r\n\r\n        // Increment scan count to track duplicate/cloned QR codes\r\n        products[_productId].scanCount += 1;\r\n        \r\n        Product memory p = products[_productId];\r\n        \r\n        emit ProductScanned(_productId, p.scanCount);\r\n\r\n        return (\r\n            true,\r\n            p.brandName,\r\n            p.productName,\r\n            p.batchNumber,\r\n            p.manufacturingDate,\r\n            p.scanCount\r\n        );\r\n    }\r\n\r\n    /**\r\n     * @notice Read-only check (doesn't trigger transaction gas)\r\n     */\r\n    function getProductInfo(string memory _productId) external view returns (Product memory) {\r\n        return products[_productId];\r\n    }\r\n}"
+      }
+    }
+  }
+}
